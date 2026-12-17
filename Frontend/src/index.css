@@ -1,12 +1,13 @@
 :root {
-  --cor-principal: #a63d63;
-  --cor-principal-escura: #87304f;
-  --cor-fundo: #fffbfc;
-  --cor-rosa: #f9ecf0;
+  --cor-principal: #c8127a;
+  --cor-principal-escura: #a30d62;
+  --cor-fundo: #fff8fb;
+  --cor-rosa: #fcebf3;
   --cor-cartao: #ffffff;
-  --cor-texto: #2d2228;
-  --cor-texto-suave: #6f5f67;
-  --cor-borda: #ecdce2;
+  --cor-texto: #2e2a2c;
+  --cor-texto-suave: #5f6062;
+  --cor-borda: #f1d9e5;
+  --cor-borda-forte: #eaa8cb;
   --raio: 16px;
   --fonte-titulo: 'Playfair Display Variable', Georgia, serif;
   --fonte-texto: 'DM Sans Variable', system-ui, sans-serif;
@@ -99,28 +100,29 @@ input {
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--cor-texto);
   text-decoration: none;
 }
 
-.marca-simbolo {
-  display: grid;
-  place-items: center;
+.marca-icone {
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #e3bccb;
-  border-radius: 50%;
-  background: var(--cor-rosa);
-  color: var(--cor-principal);
+  width: 48px;
+  height: 48px;
+  fill: var(--cor-principal);
+}
+
+.marca-icone text {
   font-family: var(--fonte-titulo);
+  font-size: 34px;
   font-style: italic;
+  font-weight: 500;
 }
 
 .marca-nome {
   display: block;
   font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -142,8 +144,8 @@ input {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .conteudo {
@@ -154,6 +156,20 @@ input {
 .rodape {
   padding: 24px 0;
   border-top: 1px solid var(--cor-borda);
+  background: var(--cor-cartao);
+}
+
+.rodape .largura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.rodape p {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
 }
 
 .destaque {
@@ -182,7 +198,7 @@ input {
   min-height: 220px;
   background:
     url('/destaque.jpg') center / cover no-repeat,
-    linear-gradient(135deg, #f0cdd7, #cf8fa5);
+    linear-gradient(135deg, #fbe0ee, #ef9cc8);
 }
 
 .agendar {
@@ -268,7 +284,7 @@ input {
 }
 
 .servico:hover {
-  border-color: #d8a9ba;
+  border-color: var(--cor-borda-forte);
 }
 
 .servico[aria-pressed='true'] {
@@ -282,7 +298,7 @@ input {
   flex-shrink: 0;
   width: 24px;
   height: 24px;
-  border: 1.5px solid #d8a9ba;
+  border: 1.5px solid var(--cor-borda-forte);
   border-radius: 50%;
   color: #ffffff;
 }
