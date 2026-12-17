@@ -429,3 +429,115 @@ input {
     scroll-behavior: smooth;
   }
 }
+
+.calendarios {
+  display: grid;
+  gap: 24px;
+}
+
+.calendario-mes {
+  margin-bottom: 8px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendario-semana {
+  padding-bottom: 4px;
+  color: var(--cor-texto-suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendario-dia {
+  aspect-ratio: 1;
+  min-height: 40px;
+  max-height: 48px;
+  justify-self: center;
+  width: 100%;
+  max-width: 48px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--cor-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.calendario-dia:hover:not(:disabled) {
+  border-color: var(--cor-borda-forte);
+}
+
+.calendario-dia[aria-current='date'] {
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-principal);
+}
+
+.calendario-dia[aria-pressed='true'] {
+  border-color: var(--cor-principal);
+  background: var(--cor-principal);
+  color: #ffffff;
+}
+
+.calendario-dia:disabled {
+  color: #c9bcc3;
+  cursor: default;
+}
+
+.horarios-area {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.horarios-titulo {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.horario {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.horario:hover {
+  border-color: var(--cor-borda-forte);
+}
+
+.horario[aria-pressed='true'] {
+  border-color: var(--cor-principal);
+  background: var(--cor-principal);
+  color: #ffffff;
+}
+
+@media (min-width: 680px) {
+  .calendarios {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}

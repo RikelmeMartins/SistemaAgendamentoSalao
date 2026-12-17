@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Heart, Sparkles } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { api, mensagemDeErro } from '../api.js'
+import EscolhaHorario from '../components/EscolhaHorario.jsx'
 import ListaServicos from '../components/ListaServicos.jsx'
+import { paraIso } from '../datas.js'
 
 function Inicio() {
     const location = useLocation()
@@ -10,6 +12,8 @@ function Inicio() {
     const [erro, setErro] = useState('')
     const [tentativa, setTentativa] = useState(0)
     const [servico, setServico] = useState(null)
+    const [data, setData] = useState(() => paraIso(new Date()))
+    const [horario, setHorario] = useState('')
 
     useEffect(() => {
         if (location.hash === '#agendar') {
@@ -36,6 +40,16 @@ function Inicio() {
         setErro('')
         setServicos(null)
         setTentativa((t) => t + 1)
+    }
+
+    function escolherServico(novo) {
+        setServico(novo)
+        setHorario('')
+    }
+
+    function escolherData(nova) {
+        setData(nova)
+        setHorario('')
     }
 
     return (
@@ -83,9 +97,22 @@ function Inicio() {
                     )}
                     {!erro && servicos === null && <p className="aviso">Carregando serviços…</p>}
                     {servicos && (
-                        <ListaServicos servicos={servicos} selecionado={servico} onSelecionar={setServico} />
+                        <ListaServicos servicos={servicos} selecionado={servico} onSelecionar={escolherServico} />
                     )}
                 </div>
+
+                {servico && (
+                    <div className="cartao">
+                        <h3>Escolha o dia e o horário</h3>
+                        <EscolhaHorario
+                            servico={servico}
+                            data={data}
+                            onData={escolherData}
+                            horario={horario}
+                            onHorario={setHorario}
+                        />
+                    </div>
+                )}
             </section>
         </>
     )
