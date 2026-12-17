@@ -205,6 +205,123 @@ input {
   }
 }
 
+.cartao {
+  margin-top: 24px;
+  padding: 24px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-cartao);
+}
+
+.cartao h3 {
+  margin-bottom: 16px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.aviso {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--cor-rosa);
+  color: var(--cor-texto-suave);
+}
+
+.aviso-erro {
+  background: #fdecec;
+  color: #8f1d1d;
+}
+
+.botao-link {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.servicos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servico {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.servico:hover {
+  border-color: #d8a9ba;
+}
+
+.servico[aria-pressed='true'] {
+  border-color: var(--cor-principal);
+  background: var(--cor-rosa);
+}
+
+.servico-marcador {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #d8a9ba;
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+.servico[aria-pressed='true'] .servico-marcador {
+  border-color: var(--cor-principal);
+  background: var(--cor-principal);
+}
+
+.servico-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.servico-nome {
+  display: block;
+  font-weight: 600;
+}
+
+.servico-duracao {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.servico-preco {
+  color: var(--cor-principal);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  .cartao {
+    padding: 32px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
