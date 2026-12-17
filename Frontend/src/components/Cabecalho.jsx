@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom'
+import Marca from './Marca.jsx'
 
 function Cabecalho() {
     return (
         <header className="cabecalho">
-            <Link to="/">Espaço Beleza JK</Link>
+            <div className="largura">
+                <Marca />
+                <Link to="/#agendar" className="botao">Agendar</Link>
+            </div>
         </header>
     )
 }

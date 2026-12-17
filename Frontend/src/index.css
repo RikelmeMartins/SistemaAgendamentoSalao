@@ -1,14 +1,17 @@
 :root {
-  --cor-principal: #8a1c4f;
-  --cor-principal-escura: #6b133c;
-  --cor-fundo: #f8f5f7;
+  --cor-principal: #a63d63;
+  --cor-principal-escura: #87304f;
+  --cor-fundo: #fffbfc;
+  --cor-rosa: #f9ecf0;
   --cor-cartao: #ffffff;
-  --cor-texto: #2a1a23;
-  --cor-texto-suave: #6d5a65;
-  --cor-borda: #e4dae0;
-  --raio: 12px;
+  --cor-texto: #2d2228;
+  --cor-texto-suave: #6f5f67;
+  --cor-borda: #ecdce2;
+  --raio: 16px;
+  --fonte-titulo: 'Playfair Display Variable', Georgia, serif;
+  --fonte-texto: 'DM Sans Variable', system-ui, sans-serif;
 
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--fonte-texto);
   line-height: 1.5;
   color: var(--cor-texto);
   background: var(--cor-fundo);
@@ -24,13 +27,26 @@ body {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
 
+h1,
+h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
 h1 {
-  font-size: 1.75rem;
-  line-height: 1.2;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
 }
 
 a {
@@ -44,36 +60,153 @@ input {
 
 :focus-visible {
   outline: 3px solid var(--cor-principal);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.cabecalho {
-  background: var(--cor-principal);
-}
-
-.cabecalho a {
-  display: block;
-  max-width: 640px;
+.largura {
+  width: 100%;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 16px;
-  color: #ffffff;
-  font-size: 1.125rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.cabecalho a:focus-visible {
-  outline-color: #ffffff;
-  outline-offset: -4px;
-}
-
-.conteudo {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 32px 16px;
+  padding: 0 16px;
 }
 
 .texto-suave {
   margin-top: 8px;
   color: var(--cor-texto-suave);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor-principal);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--cor-principal-escura);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.marca-simbolo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e3bccb;
+  border-radius: 50%;
+  background: var(--cor-rosa);
+  color: var(--cor-principal);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+}
+
+.marca-nome {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.marca-detalhe {
+  display: block;
+  color: var(--cor-principal);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cabecalho {
+  border-bottom: 1px solid var(--cor-borda);
+  background: var(--cor-cartao);
+}
+
+.cabecalho .largura {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.conteudo {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+
+.rodape {
+  padding: 24px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.destaque {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: 24px;
+  background: var(--cor-rosa);
+}
+
+.destaque-texto {
+  padding: 40px 24px;
+}
+
+.destaque-texto em {
+  color: var(--cor-principal);
+}
+
+.destaque-texto p {
+  max-width: 34ch;
+  margin: 16px 0 24px;
+  color: var(--cor-texto-suave);
+}
+
+.destaque-foto {
+  min-height: 220px;
+  background:
+    url('/destaque.jpg') center / cover no-repeat,
+    linear-gradient(135deg, #f0cdd7, #cf8fa5);
+}
+
+.agendar {
+  padding-top: 48px;
+  scroll-margin-top: 16px;
+}
+
+@media (min-width: 760px) {
+  .destaque {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .destaque-texto {
+    align-self: center;
+    padding: 56px 48px;
+  }
+
+  .destaque-foto {
+    min-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
