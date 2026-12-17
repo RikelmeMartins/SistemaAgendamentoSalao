@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Heart, Sparkles } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { api, mensagemDeErro } from '../api.js'
 import ListaServicos from '../components/ListaServicos.jsx'
@@ -42,6 +42,9 @@ function Inicio() {
         <>
             <section className="destaque">
                 <div className="destaque-texto">
+                    <p className="destaque-chamada">
+                        <Sparkles size={16} aria-hidden="true" /> Seu momento de autocuidado
+                    </p>
                     <h1>
                         Beleza em cada <em>detalhe.</em>
                     </h1>
@@ -50,7 +53,17 @@ function Inicio() {
                         Quero agendar <ArrowRight size={18} aria-hidden="true" />
                     </Link>
                 </div>
-                <div className="destaque-foto"></div>
+                <figure className="destaque-foto">
+                    <img
+                        src="/destaque.jpg"
+                        alt="Profissional do Espaço de Beleza JK sorrindo, de luvas, pronta para o atendimento"
+                        width="800"
+                        height="1030"
+                    />
+                    <figcaption className="destaque-selo">
+                        <Heart size={16} aria-hidden="true" /> Atendimento individual e exclusivo
+                    </figcaption>
+                </figure>
             </section>
 
             <section id="agendar" className="agendar">
