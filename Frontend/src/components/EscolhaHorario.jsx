@@ -3,11 +3,11 @@ import { api, mensagemDeErro } from '../api.js'
 import { formatarDataLonga } from '../datas.js'
 import Calendario from './Calendario.jsx'
 
-function EscolhaHorario({ servico, data, onData, horario, onHorario }) {
+function EscolhaHorario({ servico, data, onData, horario, onHorario, recarga }) {
     const [tentativa, setTentativa] = useState(0)
     const [resultado, setResultado] = useState({ chave: '', horarios: [], erro: '' })
 
-    const chave = `${servico.id}|${data}|${tentativa}`
+    const chave = `${servico.id}|${data}|${tentativa}|${recarga}`
     const carregando = resultado.chave !== chave
 
     useEffect(() => {
