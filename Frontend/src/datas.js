@@ -36,3 +36,9 @@ export function diasDoMes(primeiroDia) {
     const total = new Date(ano, mes + 1, 0).getDate()
     return Array.from({ length: total }, (_, i) => new Date(ano, mes, i + 1))
 }
+
+export function somarDias(iso, dias) {
+    const data = deIso(iso)
+    data.setDate(data.getDate() + dias)
+    return paraIso(data)
+}
