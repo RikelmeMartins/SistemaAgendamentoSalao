@@ -42,3 +42,10 @@ export function somarDias(iso, dias) {
     data.setDate(data.getDate() + dias)
     return paraIso(data)
 }
+
+export function mesInteiro(deslocamento) {
+    const hoje = new Date()
+    const ano = hoje.getFullYear()
+    const mes = hoje.getMonth() + deslocamento
+    return { inicio: paraIso(new Date(ano, mes, 1)), fim: paraIso(new Date(ano, mes + 1, 0)) }
+}
