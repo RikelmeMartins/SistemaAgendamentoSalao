@@ -3,17 +3,19 @@ import { api, mensagemDeErro } from '../api.js'
 import { formatarDataLonga } from '../datas.js'
 import Calendario from './Calendario.jsx'
 
-function EscolhaHorario({ servico, data, onData, horario, onHorario, recarga }) {
+function EscolhaHorario({ servico, token, data, onData, horario, onHorario, recarga }) {
     const [tentativa, setTentativa] = useState(0)
     const [resultado, setResultado] = useState({ chave: '', horarios: [], erro: '' })
 
-    const chave = `${servico.id}|${data}|${tentativa}|${recarga}`
+    const endereco = token ? `/agendamentos/${token}/horarios` : '/disponibilidade'
+    const servicoId = servico?.id
+    const chave = `${endereco}|${servicoId}|${data}|${tentativa}|${recarga}`
     const carregando = resultado.chave !== chave
 
     useEffect(() => {
         let ativo = true
         api
-            .get('/disponibilidade', { params: { data, servicoId: servico.id } })
+            .get(endereco, { params: { data, servicoId } })
             .then((resposta) => {
                 if (ativo) setResultado({ chave, horarios: resposta.data, erro: '' })
             })
@@ -23,8 +25,8 @@ function EscolhaHorario({ servico, data, onData, horario, onHorario, recarga }) 
         return () => {
             ativo = false
         }
-    }, [chave, data, servico.id])
-
+    }, [chave, endereco, data, servicoId])
+    
     return (
         <>
             <Calendario data={data} onData={onData} />
