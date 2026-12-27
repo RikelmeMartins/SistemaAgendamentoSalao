@@ -19,3 +19,7 @@ export function formatarTelefone(valor) {
     if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
     return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
 }
+
+export function linkDoWhatsApp(telefone, mensagem) {
+    return `https://wa.me/55${telefone}?text=${encodeURIComponent(mensagem)}`
+}
