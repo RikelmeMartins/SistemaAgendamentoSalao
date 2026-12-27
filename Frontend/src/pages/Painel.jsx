@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { api, mensagemDeErro } from '../api.js'
-import Agenda from '../components/Agenda.jsx'
 import { apagarToken } from '../sessao.js'
 
 function Painel() {
@@ -32,7 +31,7 @@ function Painel() {
     return (
         <>
             <div className="painel-topo">
-                <h1>Agenda</h1>
+                <h1>Painel</h1>
                 <button type="button" className="botao botao-secundario" onClick={sair}>
                     Sair
                 </button>
@@ -45,7 +44,14 @@ function Painel() {
             )}
             {nome && <p className="texto-suave">Olá, {nome}!</p>}
 
-            <Agenda />
+            <nav className="painel-menu" aria-label="Menu do painel">
+                <NavLink to="/painel" end>
+                    Agenda
+                </NavLink>
+                <NavLink to="/painel/servicos">Serviços</NavLink>
+            </nav>
+
+            <Outlet />
         </>
     )
 }
