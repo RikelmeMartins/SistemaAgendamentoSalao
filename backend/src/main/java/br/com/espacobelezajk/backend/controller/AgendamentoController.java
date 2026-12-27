@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -28,8 +29,9 @@ public class AgendamentoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AgendamentoResponse criar(@Valid @RequestBody CriarAgendamentoRequest req) {
-        return agendamentoService.criar(req);
+    public AgendamentoResponse criar(@Valid @RequestBody CriarAgendamentoRequest req,
+                                     HttpServletRequest http) {
+        return agendamentoService.criar(req, http.getRemoteAddr());
     }
 
     @GetMapping("/{token}")

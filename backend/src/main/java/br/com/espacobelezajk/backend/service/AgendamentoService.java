@@ -31,17 +31,20 @@ public class AgendamentoService {
     private final AgendamentoRepository agendamentoRepository;
     private final ServicoRepository servicoRepository;
     private final DisponibilidadeService disponibilidadeService;
+    private final LimiteAgendamentoService limiteAgendamentoService;
 
     public AgendamentoService(AgendamentoRepository agendamentoRepository,
                               ServicoRepository servicoRepository,
-                              DisponibilidadeService disponibilidadeService) {
+                              DisponibilidadeService disponibilidadeService,
+                              LimiteAgendamentoService limiteAgendamentoService) {
         this.agendamentoRepository = agendamentoRepository;
         this.servicoRepository = servicoRepository;
         this.disponibilidadeService = disponibilidadeService;
+        this.limiteAgendamentoService = limiteAgendamentoService;
     }
 
     @Transactional
-    public AgendamentoResponse criar(CriarAgendamentoRequest req) {
+    public AgendamentoResponse criar(CriarAgendamentoRequest req, String ip) {
         String telefone = normalizarTelefone(req.clienteTelefone());
         LocalDateTime agora = LocalDateTime.now(ZONA);
 
@@ -59,6 +62,8 @@ public class AgendamentoService {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Esse horário não está disponível. Escolha outro.");
         }
+
+        limiteAgendamentoService.registrar(ip, telefone);
 
         Servico servico = servicoRepository.getReferenceById(req.servicoId());
         Agendamento agendamento = new Agendamento(
