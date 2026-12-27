@@ -32,15 +32,18 @@ public class AgendamentoService {
     private final ServicoRepository servicoRepository;
     private final DisponibilidadeService disponibilidadeService;
     private final LimiteAgendamentoService limiteAgendamentoService;
+    private final MensagemService mensagemService;
 
     public AgendamentoService(AgendamentoRepository agendamentoRepository,
                               ServicoRepository servicoRepository,
                               DisponibilidadeService disponibilidadeService,
-                              LimiteAgendamentoService limiteAgendamentoService) {
+                              LimiteAgendamentoService limiteAgendamentoService,
+                              MensagemService mensagemService) {
         this.agendamentoRepository = agendamentoRepository;
         this.servicoRepository = servicoRepository;
         this.disponibilidadeService = disponibilidadeService;
         this.limiteAgendamentoService = limiteAgendamentoService;
+        this.mensagemService = mensagemService;
     }
 
     @Transactional
@@ -80,6 +83,7 @@ public class AgendamentoService {
                     "Esse horário acabou de ser reservado por outra pessoa. Escolha outro.");
         }
 
+        mensagemService.programar(agendamento);
         return AgendamentoResponse.de(agendamento);
     }
 
@@ -117,6 +121,7 @@ public class AgendamentoService {
                     "Esse horário acabou de ser reservado por outra pessoa. Escolha outro.");
         }
 
+        mensagemService.programar(agendamento);
         return AgendamentoResponse.de(agendamento);
     }
 
