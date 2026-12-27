@@ -898,3 +898,52 @@ form .aviso-erro {
     gap: 0;
   }
 }
+
+.servicos-admin {
+  margin-top: 24px;
+}
+
+.servicos-admin > .aviso {
+  margin: 16px 0 0;
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.lista-admin {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-admin .cartao {
+  margin-top: 0;
+}
+
+.item-admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-cartao);
+}
+
+.item-admin h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+.item-admin .texto-suave {
+  margin-top: 2px;
+}
