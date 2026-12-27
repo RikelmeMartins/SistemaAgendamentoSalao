@@ -51,6 +51,7 @@ function Painel() {
                 <NavLink to="/painel/servicos">Serviços</NavLink>
                 <NavLink to="/painel/expediente">Expediente</NavLink>
                 <NavLink to="/painel/folgas">Folgas</NavLink>
+                <NavLink to="/painel/relatorio">Relatório</NavLink>
             </nav>
 
             <Outlet />
