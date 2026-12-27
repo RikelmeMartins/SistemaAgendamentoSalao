@@ -31,13 +31,56 @@ public class AgendamentoService {
     private final AgendamentoRepository agendamentoRepository;
     private final ServicoRepository servicoRepository;
     private final DisponibilidadeService disponibilidadeService;
+    private final LimiteAgendamentoService limiteAgendamentoService;
 
     public AgendamentoService(AgendamentoRepository agendamentoRepository,
                               ServicoRepository servicoRepository,
-                              DisponibilidadeService disponibilidadeService) {
+                              DisponibilidadeService disponibilidadeService,
+                              LimiteAgendamentoService limiteAgendamentoService) {
         this.agendamentoRepository = agendamentoRepository;
         this.servicoRepository = servicoRepository;
         this.disponibilidadeService = disponibilidadeService;
+        this.limiteAgendamentoService = limiteAgendamentoService;
+    }
+
+    @Transactional
+    public AgendamentoResponse criar(CriarAgendamentoRequest req, String ip) {
+        String telefone = normalizarTelefone(req.clienteTelefone());
+        LocalDateTime agora = LocalDateTime.now(ZONA);
+
+        boolean jaTemAgendamento = agendamentoRepository
+                .existsByClienteTelefoneAndStatusAndInicioAfter(telefone, StatusAgendamento.AGENDADO, agora);
+        if (jaTemAgendamento) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Você já tem um horário marcado. Cancele ou remarque pelo link que recebeu.");
+        }
+
+        boolean horarioLivre = disponibilidadeService
+                .horariosLivres(req.data(), req.servicoId())
+                .contains(req.hora());
+        if (!horarioLivre) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Esse horário não está disponível. Escolha outro.");
+        }
+
+        limiteAgendamentoService.registrar(ip, telefone);
+
+        Servico servico = servicoRepository.getReferenceById(req.servicoId());
+        Agendamento agendamento = new Agendamento(
+                req.clienteNome().trim(),
+                telefone,
+                servico,
+                req.data().atTime(req.hora())
+        );
+
+        try {
+            agendamentoRepository.saveAndFlush(agendamento);
+        } catch (DataIntegrityViolationException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Esse horário acabou de ser reservado por outra pessoa. Escolha outro.");
+        }
+
+        return AgendamentoResponse.de(agendamento);
     }
 
     @Transactional
