@@ -977,3 +977,77 @@ form .aviso-erro {
   border-bottom-color: var(--cor-principal);
   color: var(--cor-principal);
 }
+
+.secao-admin {
+  margin-top: 24px;
+}
+
+.secao-admin > .aviso {
+  margin: 16px 0 0;
+}
+
+.secao-admin form .aviso {
+  margin-bottom: 16px;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.opcoes legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.opcoes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.opcoes label:has(input:checked) {
+  border-color: var(--cor-principal);
+  background: var(--cor-rosa);
+}
+
+.opcoes input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cor-principal);
+}
+
+.periodos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.periodos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--cor-rosa);
+}
+
+.periodos .botao-link {
+  min-height: 44px;
+  margin-top: 0;
+  color: var(--cor-principal-escura);
+}
