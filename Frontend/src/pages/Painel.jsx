@@ -49,6 +49,8 @@ function Painel() {
                     Agenda
                 </NavLink>
                 <NavLink to="/painel/servicos">Serviços</NavLink>
+                <NavLink to="/painel/expediente">Expediente</NavLink>
+                <NavLink to="/painel/folgas">Folgas</NavLink>
             </nav>
 
             <Outlet />

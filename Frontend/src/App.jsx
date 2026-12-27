@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom'
 import Agenda from './components/Agenda.jsx'
+import Bloqueios from './components/Bloqueios.jsx'
 import Cabecalho from './components/Cabecalho.jsx'
+import Expediente from './components/Expediente.jsx'
 import Rodape from './components/Rodape.jsx'
 import RotaProtegida from './components/RotaProtegida.jsx'
 import ServicosAdmin from './components/ServicosAdmin.jsx'
@@ -23,6 +25,8 @@ function App() {
                         <Route path="/painel" element={<Painel />}>
                             <Route index element={<Agenda />} />
                             <Route path="servicos" element={<ServicosAdmin />} />
+                            <Route path="expediente" element={<Expediente />} />
+                            <Route path="folgas" element={<Bloqueios />} />
                         </Route>
                     </Route>
                     <Route path="*" element={<NaoEncontrada />} />
