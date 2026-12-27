@@ -785,3 +785,109 @@ form .aviso-erro {
     justify-content: space-between;
     gap: 12px;
 }
+
+.agenda {
+    margin-top: 24px;
+}
+
+.agenda-dias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.agenda-dias input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--cor-borda-forte);
+    border-radius: 12px;
+    background: var(--cor-cartao);
+    color: var(--cor-texto);
+}
+
+.botao-icone {
+    width: 44px;
+    padding: 0;
+}
+
+.agenda-titulo {
+    margin: 24px 0 8px;
+}
+
+.agenda-titulo::first-letter {
+    text-transform: uppercase;
+}
+
+.atendimentos {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.atendimento {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-cartao);
+}
+
+.atendimento-cancelado {
+    background: transparent;
+}
+
+.atendimento-hora {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.atendimento-hora strong {
+    color: var(--cor-principal);
+    font-size: 1.375rem;
+}
+
+.atendimento-cancelado .atendimento-hora strong {
+    color: var(--cor-texto-suave);
+    text-decoration: line-through;
+}
+
+.atendimento-hora span,
+.atendimento-telefone {
+    color: var(--cor-texto-suave);
+    font-size: 0.875rem;
+}
+
+.atendimento-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 4px;
+}
+
+.atendimento-topo h3 {
+    font-size: 1.125rem;
+    overflow-wrap: anywhere;
+}
+
+.atendimento .acoes,
+.atendimento .aviso {
+    margin-top: 12px;
+}
+
+@media (min-width: 680px) {
+    .atendimento {
+        grid-template-columns: 96px 1fr;
+        padding: 20px;
+    }
+
+    .atendimento-hora {
+        flex-direction: column;
+        gap: 0;
+    }
+}

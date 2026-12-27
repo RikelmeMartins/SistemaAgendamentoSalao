@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, mensagemDeErro } from '../api.js'
+import Agenda from '../components/Agenda.jsx'
 import { apagarToken } from '../sessao.js'
 
 function Painel() {
@@ -29,9 +30,9 @@ function Painel() {
     }
 
     return (
-        <section>
+        <>
             <div className="painel-topo">
-                <h1>Painel</h1>
+                <h1>Agenda</h1>
                 <button type="button" className="botao botao-secundario" onClick={sair}>
                     Sair
                 </button>
@@ -43,7 +44,9 @@ function Painel() {
                 </p>
             )}
             {nome && <p className="texto-suave">Olá, {nome}!</p>}
-        </section>
+
+            <Agenda />
+        </>
     )
 }
 
