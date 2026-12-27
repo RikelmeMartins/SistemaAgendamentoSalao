@@ -161,7 +161,7 @@ Os erros voltam como `{ "erro": "mensagem" }`. Os erros de validação também t
 
 ## Próximos passos
 
-- [ ] Painel da administradora no frontend
+- [x] Painel da administradora no frontend
 - [ ] Limite de agendamentos por IP
 - [ ] Deploy (API, banco e site)
 - [ ] Mensagem automática no WhatsApp com o link de agendamento
