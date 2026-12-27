@@ -768,3 +768,20 @@ form .aviso-erro {
 .remarcar .dica {
     text-align: left;
 }
+
+.entrar {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.entrar .campos {
+    grid-template-columns: 1fr;
+}
+
+.painel-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
