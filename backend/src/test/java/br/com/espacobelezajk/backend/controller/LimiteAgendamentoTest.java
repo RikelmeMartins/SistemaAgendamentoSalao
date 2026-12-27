@@ -8,6 +8,7 @@ import br.com.espacobelezajk.backend.repository.ServicoRepository;
 import br.com.espacobelezajk.backend.service.AgendamentoService;
 import br.com.espacobelezajk.backend.service.DisponibilidadeService;
 import br.com.espacobelezajk.backend.service.LimiteAgendamentoService;
+import br.com.espacobelezajk.backend.service.MensagemService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +47,9 @@ class LimiteAgendamentoTest {
 
     @MockitoBean
     private DisponibilidadeService disponibilidadeService;
+
+    @MockitoBean
+    private MensagemService mensagemService;
 
     @BeforeEach
     void preparar() {
