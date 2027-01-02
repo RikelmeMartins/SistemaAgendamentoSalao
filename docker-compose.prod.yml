@@ -2,6 +2,7 @@ services:
   backend:
     environment:
       FRONTEND_URL: https://${DOMINIO:?Defina DOMINIO no .env}
+      APP_MENSAGENS_ATIVAS: "false"
 
   site:
     ports: !reset []
