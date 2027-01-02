@@ -1,0 +1,24 @@
+services:
+  backend:
+    environment:
+      FRONTEND_URL: https://${DOMINIO:?Defina DOMINIO no .env}
+
+  site:
+    ports: !reset []
+
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - site
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMINIO: ${DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - dados-https:/data
+
+volumes:
+  dados-https:
