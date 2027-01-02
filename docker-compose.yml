@@ -1,0 +1,46 @@
+name: espaco-beleza-jk
+
+services:
+  banco:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: salao
+      POSTGRES_USER: salao
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no .env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - dados-banco:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U salao -d salao"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://banco:5432/salao
+      DB_USER: salao
+      DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_NOME: ${ADMIN_NOME:-Administradora}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_SENHA: ${ADMIN_SENHA:-}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no .env}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      TZ: America/Sao_Paulo
+
+  site:
+    build: ./Frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  dados-banco:
