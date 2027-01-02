@@ -1,0 +1,56 @@
+services:
+  backend:
+    environment:
+      FRONTEND_URL: https://${DOMINIO:?Defina DOMINIO no .env}
+
+  site:
+    ports: !reset []
+
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - site
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMINIO: ${DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - dados-https:/data
+
+  backup:
+    image: postgres:18
+    restart: unless-stopped
+    init: true
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      PGHOST: banco
+      PGUSER: salao
+      PGDATABASE: salao
+      PGPASSWORD: ${DB_PASSWORD}
+      TZ: America/Sao_Paulo
+    working_dir: /backups
+    volumes:
+      - ./backups:/backups
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        sleep 60
+        while true; do
+          arquivo="salao-$$(date +%F-%H%M).dump"
+          if pg_dump -Fc -f em-andamento.tmp && mv em-andamento.tmp "$$arquivo"; then
+            echo "Backup salvo: $$arquivo"
+            find . -name 'salao-*.dump' -mtime +30 -delete
+            sleep 86400
+          else
+            echo "O backup falhou. Nova tentativa em 5 minutos."
+            sleep 300
+          fi
+        done
+
+volumes:
+  dados-https:
